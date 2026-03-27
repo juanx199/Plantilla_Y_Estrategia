@@ -1,17 +1,21 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
+
 package plantillaestrategia;
 
+import strategy.*;
 
 public class Main {
 
-    /**
-     * @param args the command line arguments
-     */
+
     public static void main(String[] args) {
-        // TODO code application logic here
+        Navigator nav = new Navigator();
+        String casa = "bosa ";
+        String universidad = "Universidad sede calle 40 ";
+        
+        nav.setStrategy(new RoadStrategy());
+        nav.buildRoute(casa, universidad);
+        
+        nav.setStrategy(new WalkingStrategy());
+        nav.buildRoute(casa, universidad);
     }
     
 }
